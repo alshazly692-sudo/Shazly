@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التميز الذكية | امتحانات السنوات السابقة بنظام الـ MCQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #05050a;
+            --panel-glass: rgba(10, 15, 30, 0.65);
+            --panel-border: rgba(99, 102, 241, 0.15);
+            --primary: #6366f1;
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --secondary: #06b6d4;
+            --secondary-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.15);
+            --danger: #f43f5e;
+            --danger-glow: rgba(244, 63, 94, 0.15);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --neon-glow: rgba(99, 102, 241, 0.25);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', 'Tajawal', sans-serif; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        body {
+            background-color: var(--bg-deep);
+            background-image: radial-gradient(at 0% 0%, rgba(99,102,241,0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(6,182,212,0.12) 0px, transparent 50%), radial-gradient(at 50% 100%, rgba(168,85,247,0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+        .container {
+            width: 100%; max-width: 950px;
+            background: var(--panel-glass);
+            backdrop-filter: blur(25px) saturate(180%);
+            border-radius: 32px; padding: 45px;
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.4), 0 0 40px rgba(99,102,241,0.05), inset 0 1px 1px rgba(255,255,255,0.1);
+            position: relative; overflow: hidden;
+        }
+        .logo3 {
+            position: absolute; top: 25px; left: 25px;
+            background: var(--primary-gradient);
+            padding: 8px 18px; border-radius: 16px;
+            font-weight: 900; font-size: 16px; letter-spacing: 0.5px;
+            box-shadow: 0 0 20px rgba(99,102,241,0.35); z-index: 2;
+        }
+        .header { text-align: center; margin-bottom: 40px; position: relative; z-index: 1; }
+        .eagle {
+            width: 96px; height: 96px; border-radius: 28px;
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 44px; margin: auto; margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); transform: rotate(-5deg);
+        }
+        .container:hover .eagle { transform: rotate(0deg) scale(1.05); }
+        .teacher {
+            font-size: 34px; font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .exam-title { color: var(--secondary); margin-top: 10px; font-weight: 700; font-size: 16px; letter-spacing: 1px; }
+        .screen { display: none; position: relative; z-index: 1; animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        input {
+            width: 100%; max-width: 480px; padding: 20px 24px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);
+            color: white; font-size: 18px; margin: 30px 0; outline: none; text-align: center;
+        }
+        input:focus { border-color: var(--primary); background: rgba(255,255,255,0.06); box-shadow: 0 0 25px var(--neon-glow); }
+        button {
+            border: none; border-radius: 20px; padding: 18px 38px; cursor: pointer;
+            font-size: 18px; font-weight: 700; color: white;
+            background: var(--primary-gradient); box-shadow: 0 8px 25px rgba(99,102,241,0.3);
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(99,102,241,0.5); filter: brightness(1.1); }
+        button:active { transform: translateY(-1px); }
+        .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; gap: 15px; flex-wrap: wrap; }
+        .question-number, #timer {
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            padding: 12px 24px; border-radius: 16px; font-weight: 700; font-size: 15px;
+        }
+        #timer { color: var(--secondary); border-color: rgba(6,182,212,0.2); background: rgba(6,182,212,0.03); }
+        .progress { width: 100%; height: 10px; background: rgba(255,255,255,0.04); border-radius: 30px; overflow: hidden; margin-bottom: 35px; }
+        .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #06b6d4, #a855f7); border-radius: 30px; box-shadow: 0 0 15px rgba(6,182,212,0.6); }
+        .paragraph {
+            background: rgba(30,41,59,0.3); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 24px; padding: 24px; line-height: 2.1; margin-bottom: 25px;
+            color: #e2e8f0; font-size: 17px;
+        }
+        .question { font-size: 23px; margin-bottom: 25px; font-weight: 700; line-height: 1.7; }
+        .options { display: flex; flex-direction: column; gap: 16px; }
+        .option {
+            background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px; padding: 20px 24px; cursor: pointer;
+            font-size: 18px; font-weight: 500; display: flex; align-items: center;
+        }
+        .option:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.15); transform: translateX(-5px); }
+        .selected { border-color: var(--primary); background: rgba(99,102,241,0.12); box-shadow: 0 0 20px rgba(99,102,241,0.15); font-weight: 700; }
+        .correct { background: var(--success-glow) !important; border-color: var(--success) !important; color: #a7f3d0; font-weight: 700; }
+        .wrong { background: var(--danger-glow) !important; border-color: var(--danger) !important; color: #fecdd3; font-weight: 700; }
+        .nav { margin-top: 40px; display: flex; justify-content: space-between; gap: 15px; }
+        .nav button:first-child { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); box-shadow: none; color: #e2e8f0; }
+        .nav button:first-child:hover { background: rgba(255,255,255,0.1); }
+        .result { text-align: center; padding: 20px 0; }
+        .score {
+            width: 200px; height: 200px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 80%);
+            border: 6px dashed var(--primary); display: flex; justify-content: center; align-items: center;
+            margin: 40px auto; font-size: 52px; font-weight: 900;
+            box-shadow: 0 0 30px rgba(99,102,241,0.2); animation: pulseGlow 2s infinite ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px rgba(99,102,241,0.2); border-color: var(--primary); }
+            50% { box-shadow: 0 0 40px rgba(99,102,241,0.4); border-color: var(--secondary); }
+            100% { box-shadow: 0 0 20px rgba(99,102,241,0.2); border-color: var(--primary); }
+        }
+        #startScreen { text-align: center; padding: 20px 0; }
+        #startScreen h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+        @media (max-width: 768px) {
+            body { padding: 16px; }
+            .container { padding: 28px 20px; border-radius: 24px; }
+            .teacher { font-size: 26px; }
+            .question { font-size: 19px; }
+            .option { font-size: 16px; padding: 16px; }
+            .nav { flex-direction: column-reverse; }
+            button { width: 100%; padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo3">3ع</div>
+    <div class="header">
+        <div class="eagle">🦅</div>
+        <div class="teacher">مستر محمد الشاذلي</div>
+        <div class="exam-title">امتحانات السنوات السابقة بنظام الـ MCQ</div>
+    </div>
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="screen">
+        <h2>مرحباً بك يا بطل 🎯</h2>
+        <p style="color: var(--text-muted); font-size: 15px; margin-top: 5px;">استعد لخوض الامتحان الشامل المطور</p>
+        <br>
+        <input type="text" id="studentName" placeholder="اكتب اسمك الثلاثي">
+        <br>
+        <button onclick="startExam()">ابدأ رحلة التميز 🚀</button>
+    </div>
+
+    <!-- EXAM SCREEN -->
+    <div id="examScreen" class="screen">
+        <div class="meta">
+            <div class="question-number" id="questionNumber"></div>
+            <div id="timer">90:00 ⏱️</div>
+        </div>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="paragraph" id="paragraphBox"></div>
+        <div class="question" id="questionText"></div>
+        <div class="options" id="optionsBox"></div>
+        <div class="nav">
+            <button onclick="prevQuestion()">السابق</button>
+            <button id="nextBtn" onclick="nextQuestion()">التالي</button>
+            <button id="submitBtn" onclick="submitExam()" style="display:none; background: var(--secondary-gradient); box-shadow: 0 8px 25px rgba(6,182,212,0.3);">تسليم الامتحان 🏁</button>
+        </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="resultScreen" class="screen result">
+        <h1 id="studentResult" style="font-weight: 900; background: linear-gradient(135deg, #fff, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></h1>
+        <div class="score" id="scorePercent">0%</div>
+        <h2 id="finalScore"></h2>
+        <br>
+        <button onclick="reviewAnswers()">مراجعة الإجابات ونموذج الحل 📋</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+// ===== أولاً: القراءة =====
+// 1. فالق الحب والنوى
+{paragraph:`"إنك لتنظر إلى حبة القمح أو نواة التمر، فتحسب أنك تنظر إلى قطعتين من الجماد الأصم الأخرس، كأنهما حصاتان ألقت بهما الأحداث ثم أهملتهما على أرض خراب. وقلما يطوف بذهنك أن ما أمامك خزانتان اختزنتا طاقة حيوية جبارة القوى، تنتظران الظروف المواتية..."`,question:"1- مرادف (المواتية) في سياق الفقرة:",options:["(أ) الممتنعة","(ب) البعيدة","(ج) المناسبة والملائمة","(د) القليلة"],answer:2},
+{paragraph:`"إنك لتنظر إلى حبة القمح أو نواة التمر، فتحسب أنك تنظر إلى قطعتين من الجماد الأصم الأخرس..."`,question:"2- مضاد (الأصم):",options:["(أ) المتكلم","(ب) السريع","(ج) البصير","(د) السميع"],answer:3},
+{paragraph:`"إنك لتنظر إلى حبة القمح أو نواة التمر... وقلما يطوف بذهنك..."`,question:"3- جمع كلمة (ذهنك):",options:["(أ) أذهانك","(ب) ذواهنك","(ج) ذهنك المكرر","(د) مذهبك"],answer:0},
+{paragraph:`"إنك لتنظر إلى حبة القمح أو نواة التمر، فتحسب أنك تنظر إلى قطعتين من الجماد الأصم الأخرس..."`,question:"4- الفكرة الرئيسة للفقرة السابقة هي:",options:["(أ) النظرة السطحية لحبة القمح ونواة التمر","(ب) فوائد القمح والتمر الاقتصادية","(ج) كيفية زراعة النخيل في الأرض الصحراوية","(د) أهمية طاقة الرياح والأمطار"],answer:0},
+{paragraph:`"إنك لتنظر إلى حبة القمح أو نواة التمر... خزانتان اختزنتا طاقة حيوية جبارة القوى..."`,question:"5- تتشابه النخلة مع الأبراج البشرية في:",options:["(أ) المصمتية وخلوها من الحياة","(ب) أنها تفاعل وتثمر كل عام","(ج) العلو والارتفاع","(د) أنها من صنع الإنسان"],answer:2},
+{paragraph:`"إنك لتنظر إلى حبة القمح أو نواة التمر... خزانتان اختزنتا طاقة حيوية..."`,question:"6- تختلف النخلة عن الأبراج العالية في أنها:",options:["(أ) ليس لها عروق في الأرض","(ب) جماد لا يتغير بمرور السنين","(ج) أصغر حجماً من الأبراج","(د) ذات فاعلية ونماء وتأخذ من عناصر الأرض طعامها"],answer:3},
+// 2. الحمامة المطوقة
+{paragraph:`"وزعموا أنه كان بإحدى مدنِ جيلان مكانٌ كثيرُ الصيدِ، يتردد عليه الصيادون، وكان في ذلك المكان شجرةٌ كثيرةُ الأغصانِ فيها عُشّ غرابٍ. فبينما كان الغراب في عشه إذ بصر بصيادٍ قبيح الهيئةِ، على كتفه شبكةٌ، وفي يده عصاً، مقبلاً نحو الشجرة..."`,question:"7- مرادف (زعموا):",options:["(أ) حكوا وقالوا (فيما يظن)","(ب) تأكدوا","(ج) كذبوا عمداً","(د) نصحوا"],answer:0},
+{paragraph:`"...بصر بصيادٍ قبيح الهيئةِ، على كتفه شبكةٌ، وفي يده عصاً، مقبلاً نحو الشجرة..."`,question:"8- مضاد (مقبلاً):",options:["(أ) آتياً","(ب) مسرعاً","(ج) مدبراً ومغادراً","(د) واقفاً"],answer:2},
+{paragraph:`"وزعموا أنه كان بإحدى مدنِ جيلان... وقعت الحمائم في الشبكة..."`,question:"9- الجهة التي اتجهت إليها الحمائم بعد وقوعهن في الشبكة التماساً للنجاة هي:",options:["(أ) عُش الغراب للاختباء فيه","(ب) مدينة أخرى بعيدة عن جيلان","(ج) قمة الجبل العالي","(د) جحر فأر صديق للمطوقة"],answer:3},
+{paragraph:`"وزعموا أنه كان بإحدى مدنِ جيلان... فطارت الحمائم بالشبكة معاً..."`,question:"10- الدرس المستفاد من نجاح الحمامات في الطيران بالشبكة معاً هو:",options:["(أ) الحذر من الصيادين","(ب) في الاتحاد القوة والإيثار يحقق النجاة","(ج) أهمية العمل الفردي السريع","(د) السعي في الأرض لطلب الرزق"],answer:1},
+{paragraph:`"وزعموا أنه كان بإحدى مدنِ جيلان... وكانت المطوقة سيدة الحمام..."`,question:"11- وصفت المطوقة بأنها سيدة الحمام بسبب:",options:["(أ) حسن قيادتها وإيثارها لزميلاتها على نفسها وعقلها الذكي","(ب) كبر حجمها بين سائر الطيور","(ج) سرعتها الفائقة في الطيران عن بقية السرب","(د) ألوان ريشها الجميلة والزاهية"],answer:0},
+{paragraph:`"وزعموا أنه كان بإحدى مدنِ جيلان... وكان الغراب في عشه ينظر..."`,question:"12- موقف الغراب من الصياد يدل على السلوك السلبي لأنه:",options:["(أ) طار وهاجم الصياد مباشرة","(ب) ساعد الصياد في نصب الشبكة","(ج) اكتفى بالمراقبة والفرجة ولم يحذر الطيور الأخرى","(د) هرب من المكان نهائياً دون عودة"],answer:2},
+// 3. القراءة متحررة
+{paragraph:`"القراءة النافذة هي التي تبني العقول الصالحة، وتفتح أمام الإنسان آفاقاً رحبة من المعرفة. فالكتاب خير جليس لمن أراد التزود من علوم الحاضر والماضي، والشعوب التي تقرأ هي الشعوب التي تقود ركب الحضارة الإنسانية؛ لأن العلم هو السلاح الحقيقي في مواجهة الجهل والتخلف وعواصف التغيير."`,question:"13- مرادف (آفاقاً) في الفقرة:",options:["(أ) حدوداً ضيقة","(ب) غايات ومدارك واسعة","(ج) نوافذ مغلقة","(د) صعوبات وعقبات"],answer:1},
+{paragraph:`"القراءة النافذة هي التي تبني العقول الصالحة..."`,question:"14- مضاد (النافذة):",options:["(أ) السطحية والعديمة الأثر","(ب) القوية","(ج) المتواصلة","(د) السريعة"],answer:0},
+{paragraph:`"القراءة النافذة هي التي تبني العقول الصالحة... فالكتاب خير جليس..."`,question:"15- وصف الكاتب (الكتاب) في الفقرة بأنه:",options:["(أ) يسبب تشتت العقل والذهن","(ب) وسيلة للتسلية وضياع الوقت فقط","(ج) صعب الفهم على العوام","(د) خير جليس لصاحبه"],answer:3},
+{paragraph:`"القراءة النافذة هي التي تبني العقول الصالحة... والشعوب التي تقرأ هي الشعوب التي تقود ركب الحضارة..."`,question:"16- السبب الرئيسي في قيادة بعض الشعوب لركب الحضارة كما ورد في الفقرة:",options:["(أ) كثرة أموالها ومواردها الطبيعية","(ب) اهتمامها بالقراءة والعلم","(ج) اتساع مساحتها الجغرافية","(د) قوتها العسكرية الفائقة"],answer:1},
+// ===== ثانياً: النصوص =====
+// نص سفينة نوح
+{paragraph:`قال الله تعالى: {وَيَصْنَعُ الْفُلْكَ وَكُلَّمَا مَرَّ عَلَيْهِ مَلأٌ مِّن قَوْمِهِ سَخِرُواْ مِنْهُ قَالَ إِن تَسْخَرُواْ مِنَّا فَإِنَّا نَسْخَرُ مِنكُمْ كَمَا تَسْخَرُونَ (38) فَسَوْفَ تَعْلَمُونَ مَن يَأْتِيهِ عَذَابٌ يُخْزِيهِ وَيَحِلُّ عَلَيْهِ عَذَابٌ مُّقِيمٌ (39)}`,question:"17- مرادف (ملأ) في الآية الكريمة:",options:["(أ) مكان واسع ومزدحم","(ب) ماء وفير","(ج) جماعة من الناس","(د) صديق مخلص"],answer:2},
+{paragraph:`قال الله تعالى: {فَسَوْفَ تَعْلَمُونَ مَن يَأْتِيهِ عَذَابٌ يُخْزِيهِ}`,question:"18- مضاد (يخزيه):",options:["(أ) يهينه","(ب) يغضبه","(ج) يعزه ويكرمه","(د) يبكيه"],answer:2},
+{paragraph:`قال الله تعالى: {وَيَحِلُّ عَلَيْهِ عَذَابٌ مُّقِيمٌ}`,question:"19- وصف عذاب بـ (مقيم) يدل على أنه:",options:["(أ) دائم وخالد لا ينتهي","(ب) منقطع ومتكرر","(ج) بسيط ويمكن تحمله","(د) يأتي في وقت محدد"],answer:0},
+{paragraph:`قال الله تعالى: {وَيَصْنَعُ الْفُلْكَ وَكُلَّمَا مَرَّ عَلَيْهِ مَلأٌ مِّن قَوْمِهِ سَخِرُواْ مِنْهُ}`,question:"20- سبب سخرية قوم نوح منه وهو يصنع السفينة:",options:["(أ) لأن السفينة كانت صغيرة جداً لا تسع أحداً","(ب) لأن المواد المستخدمة في البناء كانت ضعيفة","(ج) لأنهم لم يكونوا يعرفون معنى كلمة سفينة","(د) لأنه كان يصنعها في مكان جاف لا أنهار فيه ولا بحار"],answer:3},
+{paragraph:`قال الله تعالى: {وَكُلَّمَا مَرَّ عَلَيْهِ مَلأٌ مِّن قَوْمِهِ سَخِرُواْ مِنْهُ}`,question:"21- علاقة جملة (سخروا منه) بما قبلها (وكلما مر عليه ملأ...):",options:["(أ) تعليل لما قبله","(ب) نتيجة لشرط قبله","(ج) توكيد لفظي","(د) تفصيل بعد إجمال"],answer:1},
+{paragraph:`قال الله تعالى: {وَكُلَّمَا مَرَّ عَلَيْهِ مَلأٌ مِّن قَوْمِهِ سَخِرُواْ مِنْهُ}`,question:"22- التعبير بـ (كلما) في الآية الكريمة يفيد:",options:["(أ) المفاجأة والسرعة","(ب) التقليل والندرة","(ج) التجدد والاستمرار والتكرار","(د) الشك والظن"],answer:2},
+// نص خلال كريمة
+{paragraph:`إني لَتُطْرِبُني الخِلالُ كَرِيمَةً *** طَرَبَ الغَرِيبِ بأَوْبَةٍ وتَلاقِي`,question:"23- مرادف (أوبة):",options:["(أ) عودة ورجوع","(ب) سفر طويل","(ج) فراق دائم","(د) عزلة وانطواء"],answer:0},
+{paragraph:`وتَهُزُّني ذِكْرَى المُرُوءَةِ والنَّدَى *** بَيْنَ الشِّمائِلِ هِزَّةَ المُشْتاقِ`,question:"24- مضاد (الندى):",options:["(أ) الكرم والفضل","(ب) البخل والشح","(ج) الجهل والظلام","(د) الخيانة والغدر"],answer:1},
+{paragraph:`إني لَتُطْرِبُني الخِلالُ كَرِيمَةً`,question:"25- مفرد (الخلال):",options:["(أ) الخلّ","(ب) الخليل","(ج) الخلالة","(د) الخلّة"],answer:3},
+{paragraph:`إني لَتُطْرِبُني الخِلالُ كَرِيمَةً *** طَرَبَ الغَرِيبِ بأَوْبَةٍ وتَلاقِي`,question:"26- شبه الشاعر سعادته بالأخلاق الكريمة بسعادة:",options:["(أ) الغني بكثرة أمواله وتجارته","(ب) المريض الذي شُفي من مرضه سريعاً","(ج) المسافر العائد إلى وطنه والتقى بأهله","(د) المنتصر في المعركة الحامية"],answer:2},
+{paragraph:`فإذا رُزِقْتَ خَلِيقَةً مَحْمُودَةً *** فَقَدِ اصْطَفاكَ مُقَسِّمُ الأَرْزاقِ`,question:"27- كلمة (خليقة) جاءت نكرة لتفيد:",options:["(أ) التحقير والتقليل","(ب) التعظيم","(ج) التهويل والخوف","(د) الشمول والعموم لكل الأخلاق السيئة"],answer:1},
+{paragraph:`فَقَدِ اصْطَفاكَ مُقَسِّمُ الأَرْزاقِ`,question:"28- الجمال في قوله: (فقد اصطفاك مقسم الأرزاق):",options:["(أ) أسلوب أمر للنصح والإرشاد","(ب) تصوير للأخلاق بالرزق المادي الملموس","(ج) أسلوب توكيد بأداة (قد) يدل على حب الله وتكريمه لصاحب الخلق","(د) أسلوب نفي لإنكار حظوظ الناس"],answer:2},
+// نص حب الوطن
+{paragraph:`بلادي هَواها في لِساني وَفي دَمي *** يُمَجِّدُها قَلبي وَيَدعو لَها فَمي`,question:"29- مرادف (يمجدها):",options:["(أ) يعاتبها","(ب) ينساها","(ج) يحميها","(د) يعظمها ويجلها"],answer:3},
+{paragraph:`وَمَن تَأوِهِ دارٌ فَيَجحَد بِفَضلِها`,question:"30- مضاد (يجحد):",options:["(أ) ينكر","(ب) يعترف ويقر","(ج) يرفض","(د) يبخل"],answer:1},
+{paragraph:`بلادي هَواها في لِساني وَفي دَمي`,question:"31- جمع كلمة (لساني):",options:["(أ) ألسنات","(ب) ألسنة ولُسُن","(ج) ألسنان","(د) لسنات"],answer:1},
+{paragraph:`وَلا خَيرَ فيمَن لا يُحِبُّ بِلادَهُ *** وَلا في حَليفِ الحُبِّ إِن لَم يُتَيَّمِ`,question:"32- المراد بـ (حليف الحب) في البيت الثاني:",options:["(أ) الذي لا ينقطع حبه لوطنه وكأنه يحالفه ويلازمه","(ب) الشخص الذي يكره وطنه بشدة","(ج) الحاكم العادل للبلاد","(د) الصديق المخلص والوفي"],answer:0},
+{paragraph:`وَمَن تَأوِهِ دارٌ فَيَجحَد بِفَضلِها *** يَكُن حَيَواناً فَوقَهُ كُلُّ أَعجَمِ`,question:"33- شبه الشاعر من ينكر فضل وطنه عليه بـ:",options:["(أ) الجماد الأصم الأخرس","(ب) الطائر المهاجر الذي لا يعود لعشه","(ج) الحيوان بل هو أقل مرتبة من الحيوان الأعجم","(د) العدو المحارب لأهله"],answer:2},
+{paragraph:`بلادي هَواها في لِساني وَفي دَمي`,question:"34- التعبير بـ (في دمي) يوحي بـ:",options:["(أ) شدة المرض والتعب والضعف","(ب) تغلغل حب الوطن والارتباط الشديد به في كل كيانه","(ج) التضحية بالدماء في الحروب فقط","(د) كثرة الأقارب والأهل في البلاد"],answer:1},
+// ===== ثالثاً: النحو =====
+{paragraph:`"يا بنيّ، إن القراءةَ مفتاحُ العقلِ، تجعلُ الإنسانَ مدركاً حقيقةَ العالمِ من حوله، فالإنسانُ القارئُ هو الأكثرُ تميزاً في مجتمعه. والمثقفُ مَقصِدٌ للناسِ، يستشيرونه في مَعضِلاتهم لأنه مؤتمنٌ على أسرارهم، فكن حريصاً على تصفحِ الكتبِ النافعةِ لتصبحَ من روادِ هذا الوطنِ العظيمِ، فنعمَ عملاً الثقافةُ."`,question:"35- إعراب كلمة (مفتاحُ) في القطعة:",options:["(أ) اسم إنّ منصوب وعلامة نصبه الفتحة","(ب) نعت مرفوع بالضمة","(ج) خبر إنّ مرفوع وعلامة رفعه الضمة","(د) مضاف إليه مجرور بالكسرة"],answer:2},
+{paragraph:`"...تجعلُ الإنسانَ مدركاً حقيقةَ العالمِ من حوله..."`,question:"36- إعراب كلمة (مدركاً) في القطعة:",options:["(أ) حال منصوبة وعلامة نصبها الفتحة","(ب) نعت منصوب بالفتحة","(ج) تمييز منصوب بالفتحة","(د) مفعول به ثانٍ منصوب وعلامة نصبه الفتحة (لفعل تجعل)"],answer:3},
+{paragraph:`"...لأنه مؤتمنٌ على أسرارهم..."`,question:"37- إعراب كلمة (مؤتمنٌ) في القطعة:",options:["(أ) خبر لأنّ مرفوع وعلامة رفعه الضمة","(ب) اسم كأنّ منصوب بالفتحة","(ج) نعت مجرور بالكسرة","(د) حال منصوبة بالفتحة"],answer:0},
+{paragraph:`"...فالإنسانُ القارئُ هو الأكثرُ تميزاً في مجتمعه..."`,question:"38- اسم الفاعل لفعل ثلاثي في القطعة السابقة هو:",options:["(أ) مدركاً","(ب) المثقفُ","(ج) القارئُ (أو النافعة)","(د) تميزاً"],answer:2},
+{paragraph:`"...تجعلُ الإنسانَ مدركاً... والمثقفُ مَقصِدٌ للناسِ..."`,question:"39- اسم الفاعل لغير الثلاثي في القطعة السابقة هو:",options:["(أ) مدركاً (من الفعل أدرك)","(ب) القارئ","(ج) مقصد","(د) حريصاً"],answer:0},
+{paragraph:`"...والمثقفُ مَقصِدٌ للناسِ... لأنه مؤتمنٌ على أسرارهم..."`,question:"40- اسم المفعول الوارد في القطعة هو:",options:["(أ) مجتمعه","(ب) معضلاتهم","(ج) العظيم","(د) مؤتمنٌ"],answer:3},
+{paragraph:`"...لأنه مؤتمنٌ على أسرارهم..."`,question:"41- الفعل الماضي الصحيح والمبني للمجهول لاسم المفعول (مؤتمنٌ) هو:",options:["(أ) ائتمنَ","(ب) اؤتُمِنَ","(ج) يؤتمِنُ","(د) آمنَ"],answer:1},
+{paragraph:`"...فكن حريصاً على تصفحِ الكتبِ النافعةِ..."`,question:"42- صيغة المبالغة الواردة في القطعة السابقة هي:",options:["(أ) مفتاح","(ب) حريصاً (على وزن فعيل)","(ج) العظيم","(د) تميزاً"],answer:1},
+{paragraph:`"إن القراءةَ مفتاحُ العقلِ..."`,question:"43- اسم الآلة الوارد في القطعة السابقة ونوعه:",options:["(أ) مفتاح (مشتق قياسي)","(ب) الكتب (جامد)","(ج) العقل (سماعي)","(د) رواد (مشتق)"],answer:0},
+{paragraph:`"...والمثقفُ مَقصِدٌ للناسِ، يستشيرونه في مَعضِلاتهم..."`,question:"44- اسم المكان الوارد في القطعة هو:",options:["(أ) العالم","(ب) الوطن","(ج) مجتمعه (أو مَقصِد)","(د) الكتب"],answer:2},
+{paragraph:`"...فالإنسانُ القارئُ هو الأكثرُ تميزاً في مجتمعه..."`,question:"45- اسم التفضيل الوارد في القطعة السابقة هو:",options:["(أ) تميزاً","(ب) العظيم","(ج) حريصاً","(د) الأكثرُ"],answer:3},
+{paragraph:`صياغة اسم الفاعل من الفعل (قضى) في حالة الرفع والجر نكرة`,question:"46- الجملة الصحيحة عند صياغة اسم فاعل من الفعل (قضى) في حالة الرفع والجر نكرة هي:",options:["(أ) هو قاضٍ بالحق","(ب) القاضياً بالحق عادل","(ج) رأيت قاضٍ في المحكمة","(د) مررت بقاضي عادل"],answer:0},
+{paragraph:`صياغة اسم التفضيل من فعل غير مستوفٍ للشروط مثل (ازدحم)`,question:"47- صياغة اسم التفضيل من فعل غير مستوفٍ للشروط مثل (ازدحم):",options:["(أ) القاهرة ازدحم من الإسكندرية","(ب) القاهرة مزاحمة جداً","(ج) القاهرة أشد ازدحاماً من الإسكندرية","(د) القاهرة أزحم المدن"],answer:2},
+// ===== رابعاً: الإملاء =====
+{paragraph:`كلمة (مؤتمن)`,question:"48- الهمزة المتوسطة في كلمة (مؤتمن) رُسمت على واو لأنها:",options:["(أ) مفتوحة بعد ضم","(ب) ساكنة بعد ضم","(ج) مضمومة بعد فتح","(د) مكسورة بعد فتح"],answer:1},
+{paragraph:`الكلمة المجرورة بحرف الجر (في)`,question:"49- الكتابة الإملائية الصحيحة للكلمة المجرورة بحرف الجر (في) هي:",options:["(أ) في علمائهِ","(ب) في علمائهُ","(ج) في علماءهُِ","(د) في علماءهَ"],answer:0},
+{paragraph:`الألف اللينة`,question:"50- الكلمة التي تنتهي بألف لينة رسمت رسماً صحيحاً هي:",options:["(أ) مستشفي","(ب) مستشفا","(ج) مستشفى","(د) مستشفيٰ بياء صريحة"],answer:2}
+];
+
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
+let examSubmitted = false;
+let timer = null;
+let timeLeft = 5400;
+let studentName = "";
+let shuffledQuestions = []; // الأسئلة بعد خلط الإجابات
+
+const labels = ["(أ)", "(ب)", "(ج)", "(د)"];
+
+function shuffleOptions(q) {
+    // نأخذ نص الإجابة الصح
+    let correctText = q.options[q.answer].replace(/^\(.\)\s*/, "");
+    // نخلط الأوبشنز (نسخة من النصوص بدون الحروف)
+    let texts = q.options.map(o => o.replace(/^\(.\)\s*/, ""));
+    for (let i = texts.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [texts[i], texts[j]] = [texts[j], texts[i]];
+    }
+    // نعيد تسمية الحروف وتحديد الإجابة الصح الجديدة
+    let newOptions = texts.map((t, i) => labels[i] + " " + t);
+    let newAnswer = texts.indexOf(correctText);
+    return { ...q, options: newOptions, answer: newAnswer };
+}
+
+function startExam() {
+    studentName = document.getElementById("studentName").value.trim();
+    if (!studentName) { alert("من فضلك اكتب اسمك الثلاثي لبدء الاختبار"); return; }
+    currentQuestion = 0;
+    answers = new Array(questions.length).fill(null);
+    examSubmitted = false;
+    timeLeft = 5400;
+    if (timer) clearInterval(timer);
+    // خلط الإجابات لكل سؤال
+    shuffledQuestions = questions.map(q => shuffleOptions(q));
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("examScreen").style.display = "block";
+    showQuestion();
+    startTimer();
+}
+
+function startTimer() {
+    timer = setInterval(function() {
+        if (timeLeft < 0) { clearInterval(timer); submitExam(); return; }
+        let m = Math.floor(timeLeft / 60);
+        let s = timeLeft % 60;
+        document.getElementById("timer").innerHTML = m + ":" + (s < 10 ? "0" + s : s) + " ⏱️";
+        timeLeft--;
+    }, 1000);
+}
+
+function showQuestion() {
+    let q = shuffledQuestions[currentQuestion];
+    document.getElementById("questionNumber").innerHTML = "السؤال " + (currentQuestion + 1) + " من " + questions.length;
+    document.getElementById("paragraphBox").innerHTML = q.paragraph;
+    document.getElementById("questionText").innerHTML = q.question;
+    let html = "";
+    for (let i = 0; i < q.options.length; i++) {
+        let cls = "";
+        if (!examSubmitted && answers[currentQuestion] === i) cls = "selected";
+        if (examSubmitted) {
+            if (i === q.answer) cls = "correct";
+            else if (answers[currentQuestion] === i) cls = "wrong";
+        }
+        html += '<div class="option ' + cls + '" onclick="selectOption(' + i + ')">' + q.options[i] + '</div>';
+    }
+    document.getElementById("optionsBox").innerHTML = html;
+    document.getElementById("progressBar").style.width = ((currentQuestion + 1) / questions.length * 100) + "%";
+    let isLast = currentQuestion === questions.length - 1;
+    document.getElementById("nextBtn").style.display = isLast ? "none" : "block";
+    document.getElementById("submitBtn").style.display = isLast ? "block" : "none";
+}
+
+function selectOption(i) {
+    if (examSubmitted) return;
+    answers[currentQuestion] = i;
+    showQuestion();
+}
+
+function nextQuestion() { if (currentQuestion < questions.length - 1) { currentQuestion++; showQuestion(); } }
+function prevQuestion() { if (currentQuestion > 0) { currentQuestion--; showQuestion(); } }
+
+async function submitExam() {
+    if (examSubmitted) return;
+    examSubmitted = true;
+    clearInterval(timer);
+    let score = 0;
+    for (let i = 0; i < shuffledQuestions.length; i++) if (answers[i] === shuffledQuestions[i].answer) score++;
+    let pct = Math.round(score / shuffledQuestions.length * 100);
+    document.getElementById("examScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "block";
+    document.getElementById("studentResult").innerHTML = "أحسنت يا " + studentName + " ✨";
+    document.getElementById("scorePercent").innerHTML = pct + "%";
+    document.getElementById("finalScore").innerHTML = "لقد حصلت على " + score + " من " + shuffledQuestions.length;
+    // حفظ النتيجة في الـ Shared Storage
+    try {
+        let now = new Date();
+        let timeStr = now.toLocaleString('ar-EG');
+        let key = "result:" + Date.now() + ":" + studentName.replace(/\s/g,"-");
+        let val = JSON.stringify({ name: studentName, score: score, total: shuffledQuestions.length, pct: pct, time: timeStr });
+        await window.storage.set(key, val, true);
+    } catch(e) { console.log("storage error", e); }
+}
+
+function reviewAnswers() {
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("examScreen").style.display = "block";
+    currentQuestion = 0;
+    examSubmitted = true;
+    showQuestion();
+}
+
+// إظهار شاشة البداية عند التحميل
+document.getElementById("startScreen").style.display = "block";
+</script>
+</body>
+</html>
